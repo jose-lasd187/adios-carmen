@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Carta de Despedida para Amiga</title>
+<style>
+  :root {
+    --bg:#0d0d1a;
+    --accent1:#ff6b81;
+    --accent2:#ffb86c;
+    --mono: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{
+    width:100%;height:100%;
+    font-family:var(--mono);
+    background: radial-gradient(circle at 20% 20%, rgba(255,107,129,0.1), transparent),
+                linear-gradient(180deg, #0d0d1a, #0a0a14);
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#fff;
+  }
+  .card{
+    position:relative;
+    z-index:2;
+    max-width:800px;
+    width:90%;
+    max-height:90%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    border-radius:20px;
+    padding:40px 50px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.7);
+    backdrop-filter:blur(6px);
+    border:1px solid rgba(255,255,255,0.05);
+    text-align:center;
+    overflow-y:auto;
+    scroll-behavior:smooth;
+  }
+  .title{
+    font-size:clamp(36px,6vw,70px);
+    font-weight:900;
+    background:linear-gradient(90deg,var(--accent1),var(--accent2));
+    -webkit-background-clip:text;
+    color:transparent;
+    margin-bottom:15px;
+  }
+  .subtitle{
+    font-size:18px;
+    opacity:0.8;
+    margin-bottom:25px;
+  }
+  .message{
+    font-size:18px;
+    line-height:1.6;
+    opacity:0;
+    transition: opacity 2s;
+  }
+  .btn{
+    padding:12px 24px;
+    border-radius:12px;
+    border:none;
+    background: linear-gradient(90deg,var(--accent1),var(--accent2));
+    color:#fff;
+    font-weight:700;
+    cursor:pointer;
+    font-size:16px;
+    margin-top:20px;
+    transition: transform 0.3s, opacity 0.5s;
+  }
+  .btn:hover{ transform: scale(1.1); }
+  canvas{ position:fixed; inset:0; z-index:1; pointer-events:none; }
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+<audio id="bgMusic" loop>
+  <source src="clocks.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <div class="title">Querida Amiga</div>
+  <div class="subtitle">Una despedida especial</div>
+  <button class="btn" id="startBtn">Leer Carta</button>
+  <div class="message" id="message">
+    Un pequeño adiós,<br><br>
+    Bueno, se llegó el momento de despedirnos. Tristemente así son las cosas, pero gracias por compartir cada día de este año, gracias por esos pequeños momentos donde pasamos hablando, riendo y recordando un poco el pasado. Gracias por esos desayunos donde se nos pasaba el tiempo criticando, juzgando y riendo de todo lo que hablábamos, gracias por siempre escucharme y darme apoyo y consejos cuando lo he necesitado.<br><br>
+    Aunque nos separe la distancia, siempre te llevaré en el corazón y recordaré cada instante con cariño. Esta despedida no es un adiós, sino un hasta pronto.<br><br>
+    Sabe que siempre cuenta conmigo para lo que necesite, tiene alguien con quien hablar sus momentos malos y buenos. No se rinda por nada del mundo; yo sé que puede con todo y contra todos los que le deseen el mal. Pero recuerde que siempre está Dios dando una manita a cada uno de nosotros. Ánimos a seguir estudiando y luchando. Ánimos, que usted ya casi alcanza su meta de graduarse, un año más que pasará volando, le va a ir bien, yo confío que sí. Y pues ya, ajaja, no quiero irme la verdad. Este año me marcó recuerdos y momentos, y pues bueno, adiós. Cuídese muy bien, pásela bien cada día y que todo le salga bien en sus planes. Cuide a Feivel también jajaj. Que nunca le dije que me atre, pero bueno, el tiempo para conocernos no ayudó jajaja. Gracias por todo, se le aprecia bastante.<br><br>
+    Alejandro Esturban
+  </div>
+</div>
+
+<script>
+// Partículas flotantes
+const canvas = document.getElementById('particles');
+canvas.width = innerWidth; canvas.height = innerHeight;
+const ctx = canvas.getContext('2d');
+const particles = [];
+for(let i=0;i<120;i++){
+  particles.push({
+    x:Math.random()*innerWidth,
+    y:Math.random()*innerHeight,
+    r:Math.random()*3+1,
+    vx:(Math.random()-0.5)*0.5,
+    vy:(Math.random()-0.5)*0.5,
+    color:`hsla(${Math.random()*360},80%,70%,0.5)`
+  });
+}
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x>innerWidth) p.x=0;
+    if(p.x<0) p.x=innerWidth;
+    if(p.y>innerHeight) p.y=0;
+    if(p.y<0) p.y=innerHeight;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=p.color;
+    ctx.fill();
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+window.addEventListener('resize',()=>{canvas.width=innerWidth; canvas.height=innerHeight;});
+
+// Botón para mostrar carta y reproducir música
+const startBtn = document.getElementById('startBtn');
+const message = document.getElementById('message');
+const bgMusic = document.getElementById('bgMusic');
+startBtn.addEventListener('click',()=>{
+  startBtn.style.opacity=0;
+  setTimeout(()=>{startBtn.style.display='none';},500);
+  message.style.opacity=1;
+  bgMusic.play();
+});
+
+</script>
+
+</body>
+</html>
